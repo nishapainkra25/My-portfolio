@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisha Painkra — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --dark: #1a1a2e;
+    --accent: #c9784b;
+    --accent2: #4b7bc9;
+    --mid: #6b6b7b;
+    --light-border: #e8e2d9;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--light-border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -10%; top: 10%;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,120,75,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--dark);
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-tagline {
+    font-size: 1.1rem; color: var(--mid); margin-top: 1.2rem;
+    max-width: 420px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    margin-top: 2.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 2rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.2s;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .hero-cta:hover { background: #b0623a; transform: translateY(-2px); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+  .avatar-ring {
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 3px solid var(--light-border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar-ring::after {
+    content: '';
+    position: absolute; inset: -16px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,120,75,0.4);
+    animation: spin 20s linear infinite;
+  }
+  .avatar-initials {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: linear-gradient(135deg, #c9784b, #4b7bc9);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.03em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 2.5rem;
+    color: var(--dark);
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: var(--accent); border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  /* ABOUT */
+  #about p {
+    font-size: 1.1rem; color: var(--mid); max-width: 680px;
+    line-height: 1.9;
+  }
+
+  /* OBJECTIVE */
+  #objective {
+    background: var(--dark);
+    border-radius: 1.5rem;
+    max-width: 100%; padding: 5rem;
+    color: #fff;
+  }
+  #objective .section-title { color: #fff; }
+  #objective p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.75);
+    max-width: 680px; line-height: 1.9;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    border: 1px solid var(--light-border);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .edu-card:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(201,120,75,0.1); }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--dark);
+  }
+  .edu-inst { font-size: 0.95rem; color: var(--accent); font-weight: 500; margin-top: 0.3rem; }
+  .edu-year { font-size: 0.85rem; color: var(--mid); margin-top: 0.2rem; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: #fff;
+    border: 1px solid var(--light-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(201,120,75,0.1);
+    transform: translateY(-3px);
+  }
+  .skill-icon {
+    width: 40px; height: 40px; border-radius: 0.6rem;
+    background: linear-gradient(135deg, rgba(201,120,75,0.15), rgba(75,123,201,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .skill-name { font-weight: 600; font-size: 0.95rem; }
+  .skill-level { font-size: 0.8rem; color: var(--mid); margin-top: 0.2rem; }
+
+  /* EXPERIENCE */
+  .exp-block {
+    border-left: 3px solid var(--accent);
+    padding-left: 2rem; margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .exp-block::before {
+    content: '';
+    position: absolute; left: -7px; top: 4px;
+    width: 11px; height: 11px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+  .exp-org { font-size: 0.95rem; color: var(--accent); font-weight: 500; margin-top: 0.2rem; }
+  .exp-date { font-size: 0.83rem; color: var(--mid); margin: 0.3rem 0 0.8rem; }
+  .exp-block ul { padding-left: 1.2rem; color: var(--mid); font-size: 0.95rem; }
+  .exp-block ul li { margin-bottom: 0.4rem; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: #fff; border: 1px solid var(--light-border);
+    border-radius: 1rem; padding: 2rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .project-card:hover {
+    border-color: var(--accent2);
+    box-shadow: 0 4px 24px rgba(75,123,201,0.12);
+    transform: translateY(-4px);
+  }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: rgba(201,120,75,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .project-title { font-weight: 700; font-size: 1.05rem; color: var(--dark); }
+  .project-desc { font-size: 0.9rem; color: var(--mid); margin-top: 0.6rem; line-height: 1.7; }
+  .project-tag {
+    display: inline-block; margin-top: 1rem;
+    padding: 0.3rem 0.8rem; border-radius: 2rem;
+    background: rgba(75,123,201,0.1); color: var(--accent2);
+    font-size: 0.78rem; font-weight: 600;
+  }
+
+  /* ACHIEVEMENTS */
+  .achieve-list { list-style: none; }
+  .achieve-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 0; border-bottom: 1px solid var(--light-border);
+  }
+  .achieve-list li:last-child { border-bottom: none; }
+  .achieve-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 0.9rem; flex-shrink: 0; margin-top: 0.1rem;
+  }
+  .achieve-text { font-size: 1rem; color: var(--mid); }
+  .achieve-text strong { color: var(--dark); display: block; margin-bottom: 0.2rem; }
+
+  /* CONTACT */
+  #contact { max-width: 100%; }
+  .contact-inner {
+    background: #fff; border: 1px solid var(--light-border);
+    border-radius: 1.5rem; padding: 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .contact-item { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .contact-item-icon {
+    width: 36px; height: 36px; border-radius: 0.5rem;
+    background: rgba(201,120,75,0.1); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-item-text { font-size: 0.95rem; color: var(--mid); }
+  .contact-item-text a { color: var(--accent2); text-decoration: none; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--light-border); border-radius: 0.7rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    background: var(--cream); color: var(--dark);
+    outline: none; transition: border-color 0.2s;
+    resize: none;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form button {
+    padding: 0.9rem 2rem; background: var(--accent);
+    color: #fff; border: none; border-radius: 2rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .contact-form button:hover { background: #b0623a; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2.5rem;
+    border-top: 1px solid var(--light-border);
+    font-size: 0.85rem; color: var(--mid);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; text-align: center; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #objective { padding: 3rem 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nisha Painkra</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-label">Student Portfolio</p>
+    <h1 class="hero-name">Nisha<br><span>Painkra</span></h1>
+    <p class="hero-tagline">Academic Intern | Teaching · Finance · Accounting · JavaScript</p>
+    <a href="#contact" class="hero-cta">Get In Touch →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-initials">NP</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 — About Me</p>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="divider"></div>
+  <p>
+    Hello! I am Nisha Painkra, a motivated and dedicated student currently working as an Academic Intern. I have a strong passion for education, finance, and technology, and I am constantly seeking opportunities to grow both personally and professionally. With a firm foundation in teaching, accounting, and computer applications, I bring a well-rounded skill set that allows me to contribute meaningfully across multiple domains. I believe in continuous learning, collaboration, and applying knowledge to real-world challenges. I am enthusiastic about starting my professional career and making a positive impact in any organization I join.
+  </p>
+</section>
+
+<!-- OBJECTIVE -->
+<section id="objective" style="max-width:100%; padding:0 4rem; margin-bottom:0;">
+  <div id="objective" style="background:var(--dark); border-radius:1.5rem; padding:5rem; opacity:1; transform:none;">
+    <p class="section-label" style="color:rgba(201,120,75,0.9);">02 — Career Objective</p>
+    <h2 class="section-title" style="color:#fff;">My Professional Goal</h2>
+    <div class="divider"></div>
+    <p style="color:rgba(255,255,255,0.75); font-size:1.1rem; max-width:700px; line-height:1.9;">
+      To secure a challenging internship or entry-level position where I can apply my knowledge in teaching, finance, accounting, and technology to contribute effectively to the organization's goals. I aim to further develop my professional skills, gain hands-on experience, and grow within a dynamic team environment while delivering consistent value and upholding the highest standards of integrity and excellence.
+    </p>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">03 — Education</p>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="divider"></div>
+
+  <div class="edu-card">
+    <div class="edu-degree">Bachelor of Commerce (B.Com)</div>
+    <div class="edu-inst">University / College Name — (Add your institution)</div>
+    <div class="edu-year">Year of Passing: 2024 &nbsp;|&nbsp; Specialization: Finance & Accounting</div>
+  </div>
+
+  <div class="edu-card">
+    <div class="edu-degree">Higher Secondary Certificate (12th Grade)</div>
+    <div class="edu-inst">School / College Name — (H.S.School Kersai)</div>
+    <div class="edu-year"> Passing: 2025 &nbsp;|&nbsp; Stream: Commerce</div>
+  </div>
+
+  <div class="edu-card">
+    <div class="edu-degree">Secondary School Certificate (10th Grade)</div>
+    <div class="edu-inst">School Name — (Add your school)</div>
+    <div class="edu-year">Year of Passing: 2019</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">04 — Skills</p>
+  <h2 class="section-title">What I Bring</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🎓</div>
+      <div>
+        <div class="skill-name">Teaching</div>
+        <div class="skill-level">Lesson planning, communication, mentoring</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💰</div>
+      <div>
+        <div class="skill-name">Basic Finance</div>
+        <div class="skill-level">Financial concepts, budgeting, analysis</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div>
+        <div class="skill-name">Accounting</div>
+        <div class="skill-level">Bookkeeping, ledgers, financial statements</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div>
+        <div class="skill-name">Computer Knowledge</div>
+        <div class="skill-level">MS Office, data entry, internet applications</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div>
+        <div class="skill-name">JavaScript Basics</div>
+        <div class="skill-level">DOM, functions, basic web scripting</div>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div>
+        <div class="skill-name">Soft Skills</div>
+        <div class="skill-level">Teamwork, problem-solving, time management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">05 — Internship Experience</p>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="divider"></div>
+
+  <div class="exp-block">
+    <div class="exp-role">Academic Intern</div>
+    <div class="exp-org">Institution / Organization Name — (Add your organization)</div>
+    <div class="exp-date">Duration: Jan 2024 – Present &nbsp;|&nbsp; Location: (Add location)</div>
+    <ul>
+      <li>Assisted educators in preparing lesson plans, teaching materials, and academic resources for students.</li>
+      <li>Conducted tutoring and revision sessions for students in subjects related to commerce and finance.</li>
+      <li>Maintained student records and managed basic administrative tasks using computer applications.</li>
+      <li>Supported accounting and financial documentation tasks within the academic department.</li>
+      <li>Collaborated with senior faculty to improve teaching strategies and student engagement outcomes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">06 — Projects</p>
+  <h2 class="section-title">Work I've Done</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Personal Budget Tracker</div>
+      <div class="project-desc">Designed a simple budget tracker using Microsoft Excel to monitor monthly income, expenses, and savings. Included visual charts for better financial clarity.</div>
+      <span class="project-tag">Finance · Excel</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Student Grade Calculator</div>
+      <div class="project-desc">Built a basic JavaScript program to calculate student grades and generate performance reports. Focused on input validation and grade-boundary logic.</div>
+      <span class="project-tag">JavaScript · Web</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">Accounting Ledger System</div>
+      <div class="project-desc">Created a manual double-entry accounting ledger in Excel to record business transactions, compute balances, and prepare a trial balance sheet.</div>
+      <span class="project-tag">Accounting · Excel</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-title">Teaching Aid Presentation</div>
+      <div class="project-desc">Developed an educational PowerPoint presentation on commerce fundamentals to assist classroom teaching, including infographics and simplified explanations.</div>
+      <span class="project-tag">Teaching · MS Office</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">07 — Achievements</p>
+  <h2 class="section-title">Milestones & Recognition</h2>
+  <div class="divider"></div>
+  <ul class="achieve-list">
+    <li>
+      <div class="achieve-icon">🏆</div>
+      <div class="achieve-text">
+        <strong>Academic Excellence Award</strong>
+        Recognized for outstanding academic performance during undergraduate studies in Commerce.
+      </div>
+    </li>
+    <li>
+      <div class="achieve-icon">📝</div>
+      <div class="achieve-text">
+        <strong>Volunteer Educator</strong>
+        Volunteered as a peer tutor, helping fellow students with accounting and finance concepts during examination periods.
+      </div>
+    </li>
+    <li>
+      <div class="achieve-icon">💡</div>
+      <div class="achieve-text">
+        <strong>JavaScript Fundamentals Certificate</strong>
+        Completed an online certification course in JavaScript basics, demonstrating initiative in learning modern web technologies.
+      </div>
+    </li>
+    <li>
+      <div class="achieve-icon">🎓</div>
+      <div class="achieve-text">
+        <strong>Internship Completion</strong>
+        Successfully completed an Academic Internship, receiving commendation for reliability, initiative, and communication skills.
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:100%; padding:6rem 4rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <p class="section-label">08 — Contact Information</p>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="divider"></div>
+    <div class="contact-inner">
+      <div class="contact-info">
+        <h3>Reach Out to Me</h3>
+        <p style="color:var(--mid); font-size:0.95rem; margin-bottom:1.5rem;">I am open to internship opportunities, collaborations, and academic discussions. Feel free to get in touch!</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text"><strong>Email</strong><br>nisha.painkra@email.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text"><strong>Phone</strong><br>+91 XXXXX XXXXX</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text"><strong>Location</strong><br>India (Add your city)</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🔗</div>
+          <div class="contact-item-text"><strong>LinkedIn</strong><br><a href="#">linkedin.com/in/nishapainkra</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <input type="text" placeholder="Your Name" />
+          <input type="email" placeholder="Your Email" />
+          <input type="text" placeholder="Subject" />
+          <textarea rows="5" placeholder="Your Message"></textarea>
+          <button type="button">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Nisha Painkra · Student Portfolio · Designed with care
+</footer>
+
+<script>
+  // Scroll reveal
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth contact form (UI only)
+  document.querySelector('.contact-form button').addEventListener('click', () => {
+    alert('Thank you for your message! Nisha will get back to you soon.');
+  });
+</script>
+</body>
+</html>
